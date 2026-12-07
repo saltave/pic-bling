@@ -244,11 +244,19 @@
       /* templates */
       .tpl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
       .tpl {
+        position: relative;
         border: 2.5px solid var(--panel-line); border-radius: 10px; overflow: hidden;
         padding: 0; background: none; cursor: pointer; text-align: center;
       }
       .tpl img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
       .tpl span { display: block; font-size: 12px; font-weight: 700; padding: 6px 2px 7px; color: var(--ink); background: var(--panel); }
+      .tpl .badge-premium {
+        position: absolute; top: 6px; right: 6px; z-index: 2;
+        display: inline-block; padding: 2.5px 7px; border-radius: 999px;
+        font-size: 10px; font-weight: 900; letter-spacing: .04em; line-height: 1.35;
+        color: #241a02; background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+        box-shadow: 0 1px 5px rgba(0,0,0,.45);
+      }
       .tpl[aria-pressed="true"] { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold-bright); }
 
       /* text styles */
@@ -677,6 +685,51 @@
               <button type="button" class="tpl" data-bg="club" aria-pressed="false">
                 <img src="bg-club.webp" alt="" />
                 <span data-i18n="tplClub">クラブVIP</span>
+              </button>
+              <button type="button" class="tpl" data-bg="jet" aria-pressed="false">
+                <img src="bg-jet.webp" alt="" />
+                <span class="badge-premium" data-i18n="premiumBadge">プレミアム</span>
+                <span data-i18n="tplJet">プライベートジェット</span>
+              </button>
+              <button type="button" class="tpl" data-bg="jewelry" aria-pressed="false">
+                <img src="bg-jewelry.webp" alt="" />
+                <span class="badge-premium" data-i18n="premiumBadge">プレミアム</span>
+                <span data-i18n="tplJewelry">ジュエリー</span>
+              </button>
+              <button type="button" class="tpl" data-bg="pyramid" aria-pressed="false">
+                <img src="bg-pyramid.webp" alt="" />
+                <span class="badge-premium" data-i18n="premiumBadge">プレミアム</span>
+                <span data-i18n="tplPyramid">ピラミッド</span>
+              </button>
+              <button type="button" class="tpl" data-bg="icepalace" aria-pressed="false">
+                <img src="bg-icepalace.webp" alt="" />
+                <span class="badge-premium" data-i18n="premiumBadge">プレミアム</span>
+                <span data-i18n="tplIcePalace">氷の宮殿</span>
+              </button>
+              <button type="button" class="tpl" data-bg="jungle" aria-pressed="false">
+                <img src="bg-jungle.webp" alt="" />
+                <span class="badge-premium" data-i18n="premiumBadge">プレミアム</span>
+                <span data-i18n="tplJungle">ジャングル</span>
+              </button>
+              <button type="button" class="tpl" data-bg="boxing" aria-pressed="false">
+                <img src="bg-boxing.webp" alt="" />
+                <span class="badge-premium" data-i18n="premiumBadge">プレミアム</span>
+                <span data-i18n="tplBoxing">ボクシング王座</span>
+              </button>
+              <button type="button" class="tpl" data-bg="studio" aria-pressed="false">
+                <img src="bg-studio.webp" alt="" />
+                <span class="badge-premium" data-i18n="premiumBadge">プレミアム</span>
+                <span data-i18n="tplStudio">スタジオ</span>
+              </button>
+              <button type="button" class="tpl" data-bg="street" aria-pressed="false">
+                <img src="bg-street.webp" alt="" />
+                <span class="badge-premium" data-i18n="premiumBadge">プレミアム</span>
+                <span data-i18n="tplStreet">ストリート</span>
+              </button>
+              <button type="button" class="tpl" data-bg="gothic" aria-pressed="false">
+                <img src="bg-gothic.webp" alt="" />
+                <span class="badge-premium" data-i18n="premiumBadge">プレミアム</span>
+                <span data-i18n="tplGothic">ゴシック城</span>
               </button>
               <button type="button" class="tpl" id="tpl-custom" data-bg="custom" aria-pressed="false" hidden>
                 <img id="tpl-custom-img" alt="" />
@@ -1138,7 +1191,7 @@
           rimNote: "切り抜き人物の輪郭の外側に色の光を回して、背景になじませます。自動切り抜きのときに効きます。",
           rimLayerNote: "この素材の輪郭に沿って光ります。切り抜き画像はシルエット、そのまま配置の画像は四角い縁に沿います。",
           bgTitle: "背景",
-          tplMilitary: "軍事", tplVault: "金庫＋札束", tplSpace: "SF・宇宙", tplCinema: "映画・ハリウッド", tplGold: "ゴールド", tplCars: "高級車", tplFuture: "未来都市", tplThrone: "玉座・富", tplCasino: "カジノ", tplYacht: "ヨット", tplMoneyRain: "札束の雨", tplClub: "クラブVIP", bgFilterLabel: "フィルター（背景のみ）",
+          tplMilitary: "軍事", tplVault: "金庫＋札束", tplSpace: "SF・宇宙", tplCinema: "映画・ハリウッド", tplGold: "ゴールド", tplCars: "高級車", tplFuture: "未来都市", tplThrone: "玉座・富", tplCasino: "カジノ", tplYacht: "ヨット", tplMoneyRain: "札束の雨", tplClub: "クラブVIP", tplJet: "プライベートジェット", tplJewelry: "ジュエリー", tplPyramid: "ピラミッド", tplIcePalace: "氷の宮殿", tplJungle: "ジャングル", tplBoxing: "ボクシング王座", tplStudio: "スタジオ", tplStreet: "ストリート", tplGothic: "ゴシック城", premiumBadge: "プレミアム", bgFilterLabel: "フィルター（背景のみ）",
           tplMansion: "豪邸＋高級車",
           tplFire: "炎＋爆発",
           tplDiamonds: "ダイヤ＋夜景",
@@ -1302,7 +1355,7 @@
           rimNote: "Wraps a colored glow around the cut-out silhouette so the subject blends into the background. Works with auto cutout.",
           rimLayerNote: "Glows along this element's outline: the silhouette for cutouts, or the rectangular edge for images placed as-is.",
           bgTitle: "Background",
-          tplMilitary: "Military", tplVault: "Vault & Cash", tplSpace: "Sci-Fi Space", tplCinema: "Cinematic Hollywood", tplGold: "Gold", tplCars: "Luxury Cars", tplFuture: "Future City", tplThrone: "Throne & Wealth", tplCasino: "Casino", tplYacht: "Yacht", tplMoneyRain: "Money Rain", tplClub: "Club VIP", bgFilterLabel: "Filter (background only)",
+          tplMilitary: "Military", tplVault: "Vault & Cash", tplSpace: "Sci-Fi Space", tplCinema: "Cinematic Hollywood", tplGold: "Gold", tplCars: "Luxury Cars", tplFuture: "Future City", tplThrone: "Throne & Wealth", tplCasino: "Casino", tplYacht: "Yacht", tplMoneyRain: "Money Rain", tplClub: "Club VIP", tplJet: "Private Jet", tplJewelry: "Jewelry", tplPyramid: "Pyramid", tplIcePalace: "Ice Palace", tplJungle: "Jungle", tplBoxing: "Boxing Champion", tplStudio: "Studio", tplStreet: "Street", tplGothic: "Gothic Castle", premiumBadge: "PREMIUM", bgFilterLabel: "Filter (background only)",
           tplMansion: "Mansion & Cars",
           tplFire: "Fire & Explosion",
           tplDiamonds: "Diamonds & Night",
@@ -1554,7 +1607,7 @@
         _boxes: {}              // text key -> last drawn hit box {x,y,w,h,rot}
       };
       var bgs = {};
-      ["mansion", "fire", "diamonds", "military", "vault", "space", "cinema", "gold", "cars", "future", "throne", "casino", "yacht", "moneyrain", "club"].forEach(function (key) {
+      ["mansion", "fire", "diamonds", "military", "vault", "space", "cinema", "gold", "cars", "future", "throne", "casino", "yacht", "moneyrain", "club", "jet", "jewelry", "pyramid", "icepalace", "jungle", "boxing", "studio", "street", "gothic"].forEach(function (key) {
         var img = new Image();
         img.onload = function () { render(false); };
         img.src = "bg-" + key + ".webp";
