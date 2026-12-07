@@ -250,13 +250,6 @@
       }
       .tpl img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
       .tpl span { display: block; font-size: 12px; font-weight: 700; padding: 6px 2px 7px; color: var(--ink); background: var(--panel); }
-      .tpl .badge-premium {
-        position: absolute; top: 6px; right: 6px; z-index: 2;
-        display: inline-block; padding: 2.5px 7px; border-radius: 999px;
-        font-size: 10px; font-weight: 900; letter-spacing: .04em; line-height: 1.35;
-        color: #241a02; background: linear-gradient(135deg, var(--gold-bright), var(--gold));
-        box-shadow: 0 1px 5px rgba(0,0,0,.45);
-      }
       .tpl[aria-pressed="true"] { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold-bright); }
 
       /* text styles */
@@ -595,13 +588,13 @@
 
       <!-- AD SLOT: ヘッダー広告枠（独立要素）。広告ネットワーク契約後は
            この中身を renderAdSlot() 経由でネットワークのタグに差し替える。
-           現在は自家広告（プレミアム書き出しの案内）を表示。 -->
+           現在は自家広告（透かしなし書き出しの案内）を表示。 -->
       <aside class="ad-slot" id="ad-slot" aria-label="Advertisement">
         <span class="ad-label" data-i18n="adLabel">広告</span>
         <span class="ad-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12l3 6-9 12L3 9l3-6z"/><path d="M3 9h18"/><path d="M9.5 3L12 9l2.5-6"/><path d="M12 9v12"/></svg></span>
         <span class="ad-body">
           <span class="ad-title" data-i18n="adTitle">透かしなしで仕上げたい方へ</span>
-          <span class="ad-desc" data-i18n="adDesc">プレミアム書き出し 1枚 ¥300 — 高解像度3000px・商用利用OK</span>
+          <span class="ad-desc" data-i18n="adDesc">透かしなし書き出し 1枚 ¥300 — 高解像度3000px・商用利用OK</span>
         </span>
         <button type="button" class="ad-cta" data-faq-open data-i18n="adCta">詳しく見る →</button>
       </aside>
@@ -688,47 +681,38 @@
               </button>
               <button type="button" class="tpl" data-bg="jet" aria-pressed="false">
                 <img src="bg-jet.webp" alt="" />
-                <span class="badge-premium" data-i18n="premiumBadge">プレミアム</span>
                 <span data-i18n="tplJet">プライベートジェット</span>
               </button>
               <button type="button" class="tpl" data-bg="jewelry" aria-pressed="false">
                 <img src="bg-jewelry.webp" alt="" />
-                <span class="badge-premium" data-i18n="premiumBadge">プレミアム</span>
                 <span data-i18n="tplJewelry">ジュエリー</span>
               </button>
               <button type="button" class="tpl" data-bg="pyramid" aria-pressed="false">
                 <img src="bg-pyramid.webp" alt="" />
-                <span class="badge-premium" data-i18n="premiumBadge">プレミアム</span>
                 <span data-i18n="tplPyramid">ピラミッド</span>
               </button>
               <button type="button" class="tpl" data-bg="icepalace" aria-pressed="false">
                 <img src="bg-icepalace.webp" alt="" />
-                <span class="badge-premium" data-i18n="premiumBadge">プレミアム</span>
                 <span data-i18n="tplIcePalace">氷の宮殿</span>
               </button>
               <button type="button" class="tpl" data-bg="jungle" aria-pressed="false">
                 <img src="bg-jungle.webp" alt="" />
-                <span class="badge-premium" data-i18n="premiumBadge">プレミアム</span>
                 <span data-i18n="tplJungle">ジャングル</span>
               </button>
               <button type="button" class="tpl" data-bg="boxing" aria-pressed="false">
                 <img src="bg-boxing.webp" alt="" />
-                <span class="badge-premium" data-i18n="premiumBadge">プレミアム</span>
                 <span data-i18n="tplBoxing">ボクシング王座</span>
               </button>
               <button type="button" class="tpl" data-bg="studio" aria-pressed="false">
                 <img src="bg-studio.webp" alt="" />
-                <span class="badge-premium" data-i18n="premiumBadge">プレミアム</span>
                 <span data-i18n="tplStudio">スタジオ</span>
               </button>
               <button type="button" class="tpl" data-bg="street" aria-pressed="false">
                 <img src="bg-street.webp" alt="" />
-                <span class="badge-premium" data-i18n="premiumBadge">プレミアム</span>
                 <span data-i18n="tplStreet">ストリート</span>
               </button>
               <button type="button" class="tpl" data-bg="gothic" aria-pressed="false">
                 <img src="bg-gothic.webp" alt="" />
-                <span class="badge-premium" data-i18n="premiumBadge">プレミアム</span>
                 <span data-i18n="tplGothic">ゴシック城</span>
               </button>
               <button type="button" class="tpl" id="tpl-custom" data-bg="custom" aria-pressed="false" hidden>
@@ -1162,7 +1146,7 @@
           paidBanner: "基本無料。透かしなし・高解像度での書き出しは有料です（1枚 ¥300）",
           adLabel: "広告",
           adTitle: "透かしなしで仕上げたい方へ",
-          adDesc: "プレミアム書き出し 1枚 ¥300 — 高解像度3000px・商用利用OK",
+          adDesc: "透かしなし書き出し 1枚 ¥300 — 高解像度3000px・商用利用OK",
           adCta: "詳しく見る →",
           stageHint: "📷 メイン画像を追加すると、ここに大きく配置されます",
           dragNote: "メイン画像・素材・文字・Advisoryラベルは、キャンバス上でドラッグして動かせます。",
@@ -1191,7 +1175,7 @@
           rimNote: "切り抜き人物の輪郭の外側に色の光を回して、背景になじませます。自動切り抜きのときに効きます。",
           rimLayerNote: "この素材の輪郭に沿って光ります。切り抜き画像はシルエット、そのまま配置の画像は四角い縁に沿います。",
           bgTitle: "背景",
-          tplMilitary: "軍事", tplVault: "金庫＋札束", tplSpace: "SF・宇宙", tplCinema: "映画・ハリウッド", tplGold: "ゴールド", tplCars: "高級車", tplFuture: "未来都市", tplThrone: "玉座・富", tplCasino: "カジノ", tplYacht: "ヨット", tplMoneyRain: "札束の雨", tplClub: "クラブVIP", tplJet: "プライベートジェット", tplJewelry: "ジュエリー", tplPyramid: "ピラミッド", tplIcePalace: "氷の宮殿", tplJungle: "ジャングル", tplBoxing: "ボクシング王座", tplStudio: "スタジオ", tplStreet: "ストリート", tplGothic: "ゴシック城", premiumBadge: "プレミアム", bgFilterLabel: "フィルター（背景のみ）",
+          tplMilitary: "軍事", tplVault: "金庫＋札束", tplSpace: "SF・宇宙", tplCinema: "映画・ハリウッド", tplGold: "ゴールド", tplCars: "高級車", tplFuture: "未来都市", tplThrone: "玉座・富", tplCasino: "カジノ", tplYacht: "ヨット", tplMoneyRain: "札束の雨", tplClub: "クラブVIP", tplJet: "プライベートジェット", tplJewelry: "ジュエリー", tplPyramid: "ピラミッド", tplIcePalace: "氷の宮殿", tplJungle: "ジャングル", tplBoxing: "ボクシング王座", tplStudio: "スタジオ", tplStreet: "ストリート", tplGothic: "ゴシック城", bgFilterLabel: "フィルター（背景のみ）",
           tplMansion: "豪邸＋高級車",
           tplFire: "炎＋爆発",
           tplDiamonds: "ダイヤ＋夜景",
@@ -1326,7 +1310,7 @@
           paidBanner: "Free to use. Watermark-free, high-resolution export is a paid feature (¥300 per image)",
           adLabel: "AD",
           adTitle: "Want it without the watermark?",
-          adDesc: "Premium export ¥300 / image — 3000px, no watermark, commercial use OK",
+          adDesc: "No-watermark export ¥300 / image — 3000px, commercial use OK",
           adCta: "Learn more →",
           stageHint: "📷 Add a main image and it lands here, big and bold",
           dragNote: "Drag the main image, elements, text and the Advisory label right on the canvas.",
@@ -1355,7 +1339,7 @@
           rimNote: "Wraps a colored glow around the cut-out silhouette so the subject blends into the background. Works with auto cutout.",
           rimLayerNote: "Glows along this element's outline: the silhouette for cutouts, or the rectangular edge for images placed as-is.",
           bgTitle: "Background",
-          tplMilitary: "Military", tplVault: "Vault & Cash", tplSpace: "Sci-Fi Space", tplCinema: "Cinematic Hollywood", tplGold: "Gold", tplCars: "Luxury Cars", tplFuture: "Future City", tplThrone: "Throne & Wealth", tplCasino: "Casino", tplYacht: "Yacht", tplMoneyRain: "Money Rain", tplClub: "Club VIP", tplJet: "Private Jet", tplJewelry: "Jewelry", tplPyramid: "Pyramid", tplIcePalace: "Ice Palace", tplJungle: "Jungle", tplBoxing: "Boxing Champion", tplStudio: "Studio", tplStreet: "Street", tplGothic: "Gothic Castle", premiumBadge: "PREMIUM", bgFilterLabel: "Filter (background only)",
+          tplMilitary: "Military", tplVault: "Vault & Cash", tplSpace: "Sci-Fi Space", tplCinema: "Cinematic Hollywood", tplGold: "Gold", tplCars: "Luxury Cars", tplFuture: "Future City", tplThrone: "Throne & Wealth", tplCasino: "Casino", tplYacht: "Yacht", tplMoneyRain: "Money Rain", tplClub: "Club VIP", tplJet: "Private Jet", tplJewelry: "Jewelry", tplPyramid: "Pyramid", tplIcePalace: "Ice Palace", tplJungle: "Jungle", tplBoxing: "Boxing Champion", tplStudio: "Studio", tplStreet: "Street", tplGothic: "Gothic Castle", bgFilterLabel: "Filter (background only)",
           tplMansion: "Mansion & Cars",
           tplFire: "Fire & Explosion",
           tplDiamonds: "Diamonds & Night",
@@ -1547,7 +1531,7 @@
          広告ネットワーク（AdSense等）と契約したら、この
          renderAdSlot() の中身をネットワークのタグ差し込みに
          置き換えるだけで差し替えできる。 */
-      var AD_CONFIG = { type: "house", houseCreative: "premium-export" };
+      var AD_CONFIG = { type: "house", houseCreative: "watermark-free-export" };
       function renderAdSlot() {
         var slot = document.getElementById("ad-slot");
         if (!slot) return;
