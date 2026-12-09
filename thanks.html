@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>お支払いありがとうございます | Pic &amp; Bling</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif;
+    background: #14100a;
+    color: #f5ead2;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+  }
+  .card {
+    max-width: 520px;
+    width: 100%;
+    background: #1e1810;
+    border: 1px solid #8a6d2f;
+    border-radius: 16px;
+    padding: 32px 24px;
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(0,0,0,.5);
+  }
+  h1 { font-size: 22px; color: #ffd968; margin-bottom: 12px; }
+  p { font-size: 15px; line-height: 1.8; margin-bottom: 16px; }
+  .code-label { font-size: 13px; color: #cbb26a; margin-bottom: 6px; }
+  .code {
+    font-family: "SF Mono", Consolas, monospace;
+    font-size: 26px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    background: #0d0a06;
+    border: 1px dashed #ffd968;
+    border-radius: 10px;
+    padding: 16px 8px;
+    color: #ffd968;
+    margin-bottom: 8px;
+    user-select: all;
+  }
+  .copy-btn, .back-btn {
+    display: inline-block;
+    border: none;
+    cursor: pointer;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: bold;
+    text-decoration: none;
+    padding: 12px 28px;
+    margin-top: 10px;
+  }
+  .copy-btn { background: #3a2f18; color: #ffd968; border: 1px solid #8a6d2f; }
+  .back-btn { background: linear-gradient(180deg, #ffd968, #d4a017); color: #241a02; }
+  .steps { text-align: left; font-size: 14px; line-height: 1.9; margin: 20px 0 8px; padding-left: 20px; }
+  .note { font-size: 12px; color: #a68d4f; margin-top: 16px; line-height: 1.7; }
+  .en { margin-top: 28px; border-top: 1px solid #3a2f18; padding-top: 20px; }
+  .en h2 { font-size: 16px; color: #ffd968; margin-bottom: 8px; }
+  .en p { font-size: 13px; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>お支払いありがとうございます！</h1>
+    <p>透かしなし・高解像度書き出しの<strong>解除コード</strong>はこちらです。</p>
+    <div class="code-label">解除コード / Unlock code</div>
+    <div class="code" id="unlock-code">PB-AHGBQX-HL9X</div>
+    <button class="copy-btn" id="copy-btn" type="button">コードをコピー</button>
+    <ol class="steps">
+      <li>Pic &amp; Blingのサイトに戻る</li>
+      <li>「仕上げ」の有料エリアで「購入済みの方はこちら」を開く</li>
+      <li>このコードを入力して「解放する」を押す</li>
+      <li>透かしなし・高解像度（長辺3000px）で書き出せます</li>
+    </ol>
+    <a class="back-btn" href="https://saltave.github.io/pic-bling/">Pic &amp; Blingに戻る</a>
+    <p class="note">※ コードは入力したブラウザでのみ有効です。別の端末・ブラウザで使う場合は、そちらでも同じコードを入力してください。<br>
+    ※ このページをブックマークするか、コードをメモしておいてください。</p>
+    <div class="en">
+      <h2>Thank you for your purchase!</h2>
+      <p>Enter the unlock code above in the "Finish" section of Pic &amp; Bling to export without the watermark at high resolution (3000px). The unlock works in the browser where you enter the code.</p>
+    </div>
+  </div>
+<script>
+  document.getElementById('copy-btn').addEventListener('click', function () {
+    var code = document.getElementById('unlock-code').textContent.trim();
+    var btn = this;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(function () {
+        btn.textContent = 'コピーしました ✓';
+        setTimeout(function () { btn.textContent = 'コードをコピー'; }, 2000);
+      });
+    }
+  });
+</script>
+</body>
+</html>

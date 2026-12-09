@@ -469,6 +469,18 @@
       #owner-export-wrap .owner-badge { font-size: 12px; font-weight: 800; color: var(--gold-deep); margin: 0 0 8px; }
       @media (prefers-color-scheme: dark) { #owner-export-wrap .owner-badge { color: var(--gold-bright); } }
 
+      /* ---------- paid export (Stripe / unlock code) ---------- */
+      #paid-export-wrap {
+        margin-top: 12px; border: 1.5px solid var(--gold); border-radius: 12px;
+        padding: 12px 12px 10px; background: var(--panel);
+      }
+      #paid-export-wrap .paid-badge { font-size: 12px; font-weight: 800; color: var(--gold-deep); margin: 0 0 8px; }
+      @media (prefers-color-scheme: dark) { #paid-export-wrap .paid-badge { color: var(--gold-bright); } }
+      #paid-buy { margin-top: 12px; border-top: 1px solid var(--panel-line); padding-top: 4px; }
+      #paid-buy[hidden] { display: none !important; }
+      a.btn { text-decoration: none; }
+      a.btn.block { display: block; text-align: center; }
+
       /* ---------- FAQ view ---------- */
       .faq-topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
       .faq-back {
@@ -993,6 +1005,19 @@
             <button type="button" class="btn block" id="export-owner" style="font-size:15.5px;padding:14px 18px;">透かしなしで書き出す（高解像度）</button>
             <p class="note" style="text-align:center;">透かしなし・長辺3000pxで書き出します。このボタンはオーナー解放中のブラウザでのみ表示されます。</p>
           </div>
+          <div id="paid-export-wrap">
+            <p class="paid-badge" data-i18n="paidBadge">有料書き出し（透かしなし・高解像度）</p>
+            <button type="button" class="btn block" id="export-paid" style="font-size:15.5px;padding:14px 18px;">透かしなし・高解像度で書き出す（¥300）</button>
+            <div id="paid-buy" hidden>
+              <p class="note" data-i18n="paidBuyNote">透かしなし・高解像度（長辺3000px）で書き出すには、1枚 ¥300 の購入が必要です。購入が完了すると、解除コードが表示されます。</p>
+              <a class="btn block" id="paid-buy-btn" href="https://buy.stripe.com/28E5kv4Xk9ZqchZaQR24000" target="_blank" rel="noopener" style="margin-top:10px;" data-i18n="paidBuyBtn">¥300で購入する（Stripe決済）</a>
+              <label class="flabel" for="paid-code" data-i18n="paidCodeLabel">購入済みの方はこちら：解除コードを入力</label>
+              <input type="text" id="paid-code" autocomplete="off" autocapitalize="characters" spellcheck="false" />
+              <p class="owner-err" id="paid-code-err" hidden></p>
+              <button type="button" class="btn ghost block" id="paid-unlock-btn" style="margin-top:10px;" data-i18n="paidUnlockBtn">解放する</button>
+            </div>
+            <p class="note" id="paid-note" style="text-align:center;">購入はStripeの安全な決済ページで行います。支払い完了後に表示される解除コードを入力すると、このブラウザで解放されます。</p>
+          </div>
         </div>
       </div>
 
@@ -1110,7 +1135,7 @@
         </details>
         <details class="faq-item">
           <summary><span class="qmark">Q</span><span data-i18n="faqQ3">有料版と無料版の違いは？</span></summary>
-          <div class="faq-answer"><p data-i18n="faqA3">有料書き出しでは、透かしなし・高解像度（3000px）で書き出せて、追加の背景テンプレートも使えます。さらに、その画像は商用利用もできます。</p><p class="faq-note" data-i18n="faqA3Note">※ 有料書き出しの決済機能は現在準備中です。公開までは告知のみとなります。</p></div>
+          <div class="faq-answer"><p data-i18n="faqA3">有料書き出しでは、透かしなし・高解像度（3000px）で書き出せて、追加の背景テンプレートも使えます。さらに、その画像は商用利用もできます。</p><p class="faq-note" data-i18n="faqA3Note">※ 購入はStripeの決済ページで行います（クレジットカード等）。お支払い完了後に表示される解除コードを、エディタの書き出しボタン下にある有料エリアで入力すると、透かしなし・高解像度書き出しが解放されます。解放は、コードを入力したブラウザでのみ有効です。</p></div>
         </details>
         <details class="faq-item">
           <summary><span class="qmark">Q</span><span data-i18n="faqQ4">写真がサーバーに送られることはありますか？</span></summary>
@@ -1251,6 +1276,17 @@
           advisoryLabel: "Parental Advisory ラベル",
           exportBtn: "PNGで書き出す（1400×1400）",
           exportNote: "無料版は右下に「Pic & Bling」の透かしが入ります。透かしなし・高解像度での書き出しは有料です（1枚 ¥300）。",
+          paidBadge: "有料書き出し（透かしなし・高解像度）",
+          paidBtnLocked: "透かしなし・高解像度で書き出す（¥300）",
+          paidBtnUnlocked: "透かしなしで書き出す（高解像度）",
+          paidBuyNote: "透かしなし・高解像度（長辺3000px）で書き出すには、1枚 ¥300 の購入が必要です。購入が完了すると、解除コードが表示されます。",
+          paidBuyBtn: "¥300で購入する（Stripe決済）",
+          paidCodeLabel: "購入済みの方はこちら：解除コードを入力",
+          paidUnlockBtn: "解放する",
+          paidCodeErr: "コードが違います。購入完了後に表示された解除コードをご確認ください。",
+          paidCodeEmpty: "解除コードを入力してください。",
+          paidNoteLocked: "購入はStripeの安全な決済ページで行います。支払い完了後に表示される解除コードを入力すると、このブラウザで解放されます。",
+          paidNoteUnlocked: "解放済みです。透かしなし・長辺3000pxで書き出します（このブラウザでのみ有効）。",
           bgUploadBtn: "背景をアップロード", bgCustom: "アップロード背景",
           bgUpNote: "自分の画像をそのまま背景にできます。背景を選べばいつでも戻せます。",
           lfLabel: "フィルター（この素材のみ）",
@@ -1293,7 +1329,7 @@
           faqA2: "透かしなしで使うには、有料書き出し（1枚 ¥300）をご利用ください。無料で書き出した画像の透かしを、加工して消したり隠したりする行為も禁止しています。",
           faqQ3: "有料版と無料版の違いは？",
           faqA3: "有料書き出しでは、透かしなし・高解像度（3000px）で書き出せて、追加の背景テンプレートも使えます。さらに、その画像は商用利用もできます。",
-          faqA3Note: "※ 有料書き出しの決済機能は現在準備中です。公開までは告知のみとなります。",
+          faqA3Note: "※ 購入はStripeの決済ページで行います（クレジットカード等）。お支払い完了後に表示される解除コードを、エディタの書き出しボタン下にある有料エリアで入力すると、透かしなし・高解像度書き出しが解放されます。解放は、コードを入力したブラウザでのみ有効です。",
           faqQ4: "写真がサーバーに送られることはありますか？",
           faqA4: "ありません。自動切り抜きを含むすべての処理は、あなたのブラウザの中で完結します。写真が外部のサーバーに送信・保存されることはありません。",
           faqQ5: "他人の写真やキャラクターを使ってもいいですか？",
@@ -1415,6 +1451,17 @@
           advisoryLabel: "Parental Advisory label",
           exportBtn: "Export PNG (1400×1400)",
           exportNote: "The free version adds a “Pic & Bling” watermark in the bottom-right corner. Watermark-free, high-resolution export is a paid feature (¥300 per image).",
+          paidBadge: "Paid export (no watermark · high-res)",
+          paidBtnLocked: "Export without watermark, high-res (¥300)",
+          paidBtnUnlocked: "Export without watermark (high-res)",
+          paidBuyNote: "Watermark-free, high-resolution export (3000px on the long edge) costs ¥300 per image. When your payment is complete, an unlock code will be shown to you.",
+          paidBuyBtn: "Buy for ¥300 (Stripe checkout)",
+          paidCodeLabel: "Already purchased? Enter your unlock code",
+          paidUnlockBtn: "Unlock",
+          paidCodeErr: "That code doesn't match. Please check the unlock code shown after your payment was completed.",
+          paidCodeEmpty: "Please enter your unlock code.",
+          paidNoteLocked: "Payment is handled on Stripe's secure checkout page. Enter the unlock code shown after payment to unlock in this browser.",
+          paidNoteUnlocked: "Unlocked. Exports are watermark-free at 3000px on the long edge (valid in this browser only).",
           bgUploadBtn: "Upload a background", bgCustom: "Uploaded bg",
           bgUpNote: "Use your own image as the background. Pick a background any time to switch back.",
           lfLabel: "Filter (this element only)",
@@ -1457,7 +1504,7 @@
           faqA2: "To use an image without a watermark, please use a paid export (¥300 per image). Editing, cropping or covering up the watermark on a free export is also prohibited.",
           faqQ3: "What is the difference between paid and free?",
           faqA3: "A paid export is watermark-free and high-resolution (3000px), unlocks extra background templates, and may be used commercially.",
-          faqA3Note: "* Checkout for paid exports is still in preparation. Until launch, this is information only.",
+          faqA3Note: "* Payment is made on Stripe's checkout page (credit card, etc.). After payment, enter the unlock code shown to you in the paid area below the export button in the editor to unlock watermark-free, high-resolution export. The unlock is valid only in the browser where you entered the code.",
           faqQ4: "Are my photos ever sent to a server?",
           faqA4: "No. All processing — including the automatic cutout — runs entirely inside your browser. Your photos are never sent to or stored on an external server.",
           faqQ5: "Can I use someone else's photo or a character?",
@@ -1494,7 +1541,7 @@
         if (en2) en2.setAttribute("aria-pressed", l === "en" ? "true" : "false");
         try { localStorage.setItem("picbling_lang", l); } catch (e) {}
       }
-      function setLang(l) { applyLang(l); if (typeof buildTextBlocks === "function") buildTextBlocks(); applyLang(l); if (typeof buildMatGrid === "function") buildMatGrid(); if (typeof renderLayerList === "function") renderLayerList(); if (typeof renderStackList === "function") renderStackList(); if (typeof syncExportLabel === "function") syncExportLabel(); if (typeof syncModeBtns2 === "function") syncModeBtns2(); }
+      function setLang(l) { applyLang(l); if (typeof buildTextBlocks === "function") buildTextBlocks(); applyLang(l); if (typeof buildMatGrid === "function") buildMatGrid(); if (typeof renderLayerList === "function") renderLayerList(); if (typeof renderStackList === "function") renderStackList(); if (typeof syncExportLabel === "function") syncExportLabel(); if (typeof syncModeBtns2 === "function") syncModeBtns2(); if (typeof syncPaidUI === "function") syncPaidUI(); }
       document.getElementById("lang-ja").addEventListener("click", function () { setLang("ja"); });
       document.getElementById("lang-en").addEventListener("click", function () { setLang("en"); });
       var ja2Btn = document.getElementById("lang-ja-2");
@@ -3876,7 +3923,7 @@
          plain text: only its SHA-256 hash is kept in localStorage
          (picbling_owner_hash). Unlock state is a separate flag
          (picbling_owner_unlocked). This is separate from the public
-         paid export (¥300) — no checkout is implemented here. */
+         paid export (¥300), which has its own unlock below. */
       var OWNER_HASH_KEY = "picbling_owner_hash";
       var OWNER_FLAG_KEY = "picbling_owner_unlocked";
       function ownerHasPasscode() { try { return !!localStorage.getItem(OWNER_HASH_KEY); } catch (e) { return false; } }
@@ -3988,12 +4035,11 @@
           setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
         }, "image/png");
       });
-      var ownerExportBtn = document.getElementById("export-owner");
-      if (ownerExportBtn) ownerExportBtn.addEventListener("click", function () {
-        if (!ownerIsUnlocked()) { openOwnerModal(); return; }
-        // High-resolution, watermark-free export: render the same scene
-        // onto an offscreen canvas scaled so the long side is 3000px,
-        // with the watermark suppressed. The on-screen canvas is untouched.
+      // High-resolution, watermark-free export: render the same scene
+      // onto an offscreen canvas scaled so the long side is 3000px,
+      // with the watermark suppressed. The on-screen canvas is untouched.
+      // Shared by the owner unlock and the paid (¥300) unlock.
+      function doHiResExport() {
         var scale = 3000 / Math.max(W, H);
         var outW = Math.round(W * scale), outH = Math.round(H * scale);
         var oc = document.createElement("canvas");
@@ -4016,7 +4062,129 @@
           a.remove();
           setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
         }, "image/png");
+      }
+      var ownerExportBtn = document.getElementById("export-owner");
+      if (ownerExportBtn) ownerExportBtn.addEventListener("click", function () {
+        if (!ownerIsUnlocked()) { openOwnerModal(); return; }
+        doHiResExport();
       });
+
+      /* ---------------- paid unlock (Stripe / unlock code) ----------------
+         Public paid export (¥300 per image). Payment happens on the
+         Stripe payment link; after payment the buyer receives an unlock
+         code (shown on the post-payment page). The code itself is never
+         stored here — only its SHA-256 hash is, and the entered code is
+         trimmed + uppercased before hashing. Unlock state is kept in
+         localStorage under its own key (picbling_paid_unlocked),
+         separate from the owner unlock keys. */
+      var PAID_FLAG_KEY = "picbling_paid_unlocked";
+      var PAID_CODE_HASH = "9022c11df55d4f088b3df4d2eec388f391eefb28cffec4be7287e3b383cbdc96";
+      function paidIsUnlocked() { try { return localStorage.getItem(PAID_FLAG_KEY) === "1"; } catch (e) { return false; } }
+      function paidSetUnlocked(v) { try { if (v) localStorage.setItem(PAID_FLAG_KEY, "1"); else localStorage.removeItem(PAID_FLAG_KEY); } catch (e) {} }
+      function sha256Hex(str) {
+        if (window.crypto && crypto.subtle && crypto.subtle.digest) {
+          var enc = new TextEncoder().encode(str);
+          return crypto.subtle.digest("SHA-256", enc).then(function (buf) {
+            var arr = new Uint8Array(buf), hex = "";
+            for (var i = 0; i < arr.length; i++) hex += (arr[i] < 16 ? "0" : "") + arr[i].toString(16);
+            return hex;
+          });
+        }
+        return Promise.resolve(sha256HexSync(str));
+      }
+      // Pure-JS SHA-256 (fallback for non-secure contexts without
+      // crypto.subtle). Input is UTF-8 encoded before hashing.
+      function sha256HexSync(str) {
+        function rr(x, n) { return (x >>> n) | (x << (32 - n)); }
+        var K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+        var utf8 = unescape(encodeURIComponent(str));
+        var bytes = [];
+        for (var i = 0; i < utf8.length; i++) bytes.push(utf8.charCodeAt(i));
+        var bitLen = bytes.length * 8;
+        bytes.push(0x80);
+        while (bytes.length % 64 !== 56) bytes.push(0);
+        // 64-bit length; codes are short, so the high 32 bits are 0.
+        bytes.push(0, 0, 0, 0);
+        bytes.push((bitLen >>> 24) & 0xff, (bitLen >>> 16) & 0xff, (bitLen >>> 8) & 0xff, bitLen & 0xff);
+        var H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+        var w = new Array(64);
+        for (var b = 0; b < bytes.length; b += 64) {
+          var t, j;
+          for (t = 0; t < 16; t++) w[t] = (bytes[b + t * 4] << 24) | (bytes[b + t * 4 + 1] << 16) | (bytes[b + t * 4 + 2] << 8) | bytes[b + t * 4 + 3];
+          for (t = 16; t < 64; t++) {
+            var s0 = rr(w[t - 15], 7) ^ rr(w[t - 15], 18) ^ (w[t - 15] >>> 3);
+            var s1 = rr(w[t - 2], 17) ^ rr(w[t - 2], 19) ^ (w[t - 2] >>> 10);
+            w[t] = (w[t - 16] + s0 + w[t - 7] + s1) | 0;
+          }
+          var a = H[0], bb = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+          for (t = 0; t < 64; t++) {
+            var S1 = rr(e, 6) ^ rr(e, 11) ^ rr(e, 25);
+            var ch = (e & f) ^ (~e & g);
+            var t1 = (h + S1 + ch + K[t] + w[t]) | 0;
+            var S0 = rr(a, 2) ^ rr(a, 13) ^ rr(a, 22);
+            var mj = (a & bb) ^ (a & c) ^ (bb & c);
+            var t2 = (S0 + mj) | 0;
+            h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = bb; bb = a; a = (t1 + t2) | 0;
+          }
+          H[0] = (H[0] + a) | 0; H[1] = (H[1] + bb) | 0; H[2] = (H[2] + c) | 0; H[3] = (H[3] + d) | 0;
+          H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0; H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0;
+        }
+        var out = "";
+        for (var k = 0; k < 8; k++) {
+          var hx = (H[k] >>> 0).toString(16);
+          while (hx.length < 8) hx = "0" + hx;
+          out += hx;
+        }
+        return out;
+      }
+      function syncPaidUI() {
+        var unlocked = paidIsUnlocked();
+        var btn = document.getElementById("export-paid");
+        if (btn) btn.textContent = I18N[lang][unlocked ? "paidBtnUnlocked" : "paidBtnLocked"];
+        var note = document.getElementById("paid-note");
+        if (note) note.textContent = I18N[lang][unlocked ? "paidNoteUnlocked" : "paidNoteLocked"];
+        if (unlocked) {
+          var buy = document.getElementById("paid-buy");
+          if (buy) buy.hidden = true;
+          showPaidErr("");
+        }
+      }
+      function showPaidErr(msg) {
+        var el = document.getElementById("paid-code-err");
+        if (!el) return;
+        el.textContent = msg;
+        el.hidden = !msg;
+      }
+      var paidBtn = document.getElementById("export-paid");
+      if (paidBtn) paidBtn.addEventListener("click", function () {
+        if (paidIsUnlocked()) { doHiResExport(); return; }
+        var buy = document.getElementById("paid-buy");
+        if (buy) {
+          buy.hidden = false;
+          var f = document.getElementById("paid-code");
+          if (f) setTimeout(function () { f.focus(); }, 30);
+        }
+      });
+      function tryPaidUnlock() {
+        var input = document.getElementById("paid-code");
+        if (!input) return;
+        var code = (input.value || "").trim().toUpperCase();
+        showPaidErr("");
+        if (!code) { showPaidErr(I18N[lang].paidCodeEmpty); return; }
+        sha256Hex(code).then(function (h) {
+          if (h === PAID_CODE_HASH) {
+            paidSetUnlocked(true);
+            input.value = "";
+            syncPaidUI();
+          } else {
+            showPaidErr(I18N[lang].paidCodeErr);
+          }
+        }).catch(function () { showPaidErr(I18N[lang].paidCodeErr); });
+      }
+      var paidUnlockBtn = document.getElementById("paid-unlock-btn");
+      if (paidUnlockBtn) paidUnlockBtn.addEventListener("click", tryPaidUnlock);
+      var paidCodeInput = document.getElementById("paid-code");
+      if (paidCodeInput) paidCodeInput.addEventListener("keydown", function (e) { if (e.key === "Enter") tryPaidUnlock(); });
 
       /* ---------------- accordion panels + sticky mini preview (mobile) ---------------- */
       (function () {
@@ -4072,6 +4240,7 @@
       buildMatGrid();
       applyLang(lang);
       updateOwnerUI();
+      syncPaidUI();
       syncModeBtns2();
       syncModeBtns();
       syncRim();
