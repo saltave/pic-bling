@@ -481,6 +481,15 @@
       a.btn { text-decoration: none; }
       a.btn.block { display: block; text-align: center; }
 
+      /* ---------- share area (shown after export) ---------- */
+      #share-area {
+        margin-top: 12px; border: 1.5px solid var(--gold); border-radius: 12px;
+        padding: 12px 12px 10px; background: var(--panel);
+      }
+      #share-area[hidden] { display: none !important; }
+      #share-area .share-badge { font-size: 13px; font-weight: 800; color: var(--gold-deep); margin: 0 0 6px; }
+      @media (prefers-color-scheme: dark) { #share-area .share-badge { color: var(--gold-bright); } }
+
       /* ---------- FAQ view ---------- */
       .faq-topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
       .faq-back {
@@ -1018,6 +1027,13 @@
             </div>
             <p class="note" id="paid-note" style="text-align:center;">購入はStripeの安全な決済ページで行います。支払い完了後に表示される解除コードを入力すると、このブラウザで解放されます。</p>
           </div>
+          <div id="share-area" hidden>
+            <p class="share-badge" data-i18n="shareHeading">書き出し完了！</p>
+            <p class="note" style="margin-top:0;" data-i18n="shareNote">よかったらシェアしてください（任意です）。シェアしなくても、このまま続けて編集できます。</p>
+            <button type="button" class="btn block" id="share-main" data-i18n="shareBtn">シェアする</button>
+            <button type="button" class="btn ghost block" id="share-x" style="margin-top:8px;" data-i18n="shareXBtn">Xでシェア</button>
+            <p class="note" style="text-align:center;" data-i18n="shareXNote">Xでは画像を自動で添付できません。ダウンロードした画像を投稿に添付してください。</p>
+          </div>
         </div>
       </div>
 
@@ -1287,6 +1303,12 @@
           paidCodeEmpty: "解除コードを入力してください。",
           paidNoteLocked: "購入はStripeの安全な決済ページで行います。支払い完了後に表示される解除コードを入力すると、このブラウザで解放されます。",
           paidNoteUnlocked: "解放済みです。透かしなし・長辺3000pxで書き出します（このブラウザでのみ有効）。",
+          shareHeading: "書き出し完了！",
+          shareNote: "よかったらシェアしてください（任意です）。シェアしなくても、このまま続けて編集できます。",
+          shareBtn: "シェアする",
+          shareXBtn: "Xでシェア",
+          shareXNote: "Xでは画像を自動で添付できません。ダウンロードした画像を投稿に添付してください。",
+          shareText: "Pic & Blingでジャケットを作ってみた！ あなたの写真をブリンブリンなジャケットに。 #PicAndBling #ジャケットメーカー",
           bgUploadBtn: "背景をアップロード", bgCustom: "アップロード背景",
           bgUpNote: "自分の画像をそのまま背景にできます。背景を選べばいつでも戻せます。",
           lfLabel: "フィルター（この素材のみ）",
@@ -1463,6 +1485,12 @@
           paidCodeEmpty: "Please enter your unlock code.",
           paidNoteLocked: "Payment is handled on Stripe's secure checkout page. Enter the unlock code shown after payment to unlock in this browser.",
           paidNoteUnlocked: "Unlocked. Exports are watermark-free at 3000px on the long edge (valid in this browser only).",
+          shareHeading: "Export complete!",
+          shareNote: "Share it if you like — it's totally optional. You can keep editing without sharing.",
+          shareBtn: "Share",
+          shareXBtn: "Share on X",
+          shareXNote: "X can't attach the image automatically — please attach the downloaded image to your post.",
+          shareText: "Made a bling cover with Pic & Bling! Turn your pic into a bling cover. #PicAndBling",
           bgUploadBtn: "Upload a background", bgCustom: "Uploaded bg",
           bgUpNote: "Use your own image as the background. Pick a background any time to switch back.",
           lfLabel: "Filter (this element only)",
@@ -4021,20 +4049,75 @@
         });
       });
 
+      /* ---------------- share (after export) ----------------
+         The share area appears right after any export (free or
+         watermark-free hi-res, jacket or flyer). It always targets
+         the most recent export: lastExport is overwritten on every
+         export, so an older image is never shared by mistake. */
+      var SHARE_SITE_URL = "https://saltave.github.io/pic-bling/";
+      var lastExport = null;
+      function showShareArea(blob, filename) {
+        lastExport = { blob: blob, filename: filename };
+        var area = document.getElementById("share-area");
+        if (!area) return;
+        area.hidden = false;
+        var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        setTimeout(function () {
+          try { area.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest" }); } catch (e) {}
+        }, 350);
+      }
+      function openXShare() {
+        var text = I18N[lang].shareText || "";
+        var url = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text) + "&url=" + encodeURIComponent(SHARE_SITE_URL);
+        window.open(url, "_blank", "noopener");
+      }
+      function shareFallback() {
+        var text = I18N[lang].shareText || "";
+        if (navigator.share) {
+          navigator.share({ title: "Pic & Bling", text: text, url: SHARE_SITE_URL }).catch(function (err) {
+            if (err && err.name === "AbortError") return;
+            openXShare();
+          });
+        } else {
+          openXShare();
+        }
+      }
+      var shareMainBtn = document.getElementById("share-main");
+      if (shareMainBtn) shareMainBtn.addEventListener("click", function () {
+        var text = I18N[lang].shareText || "";
+        if (lastExport && lastExport.blob && navigator.share && navigator.canShare) {
+          try {
+            var file = new File([lastExport.blob], lastExport.filename, { type: "image/png" });
+            if (navigator.canShare({ files: [file] })) {
+              navigator.share({ title: "Pic & Bling", text: text, url: SHARE_SITE_URL, files: [file] }).catch(function (err) {
+                if (err && err.name === "AbortError") return;
+                shareFallback();
+              });
+              return;
+            }
+          } catch (e) {}
+        }
+        shareFallback();
+      });
+      var shareXBtn = document.getElementById("share-x");
+      if (shareXBtn) shareXBtn.addEventListener("click", openXShare);
+
       /* ---------------- export ---------------- */
       document.getElementById("export").addEventListener("click", function () {
         render(true);
         cv.toBlob(function (blob) {
           render(false);
           if (!blob) return;
+          var fname = S.mode === "flyer" ? "pic-and-bling-flyer.png" : "pic-and-bling.png";
           var url = URL.createObjectURL(blob);
           var a = document.createElement("a");
           a.href = url;
-          a.download = S.mode === "flyer" ? "pic-and-bling-flyer.png" : "pic-and-bling.png";
+          a.download = fname;
           document.body.appendChild(a);
           a.click();
           a.remove();
           setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+          showShareArea(blob, fname);
         }, "image/png");
       });
       // High-resolution, watermark-free export: render the same scene
@@ -4055,14 +4138,16 @@
         oc.toBlob(function (blob) {
           render(false);
           if (!blob) return;
+          var fname = S.mode === "flyer" ? "pic-and-bling-flyer-hires.png" : "pic-and-bling-hires.png";
           var url = URL.createObjectURL(blob);
           var a = document.createElement("a");
           a.href = url;
-          a.download = S.mode === "flyer" ? "pic-and-bling-flyer-hires.png" : "pic-and-bling-hires.png";
+          a.download = fname;
           document.body.appendChild(a);
           a.click();
           a.remove();
           setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+          showShareArea(blob, fname);
         }, "image/png");
       }
       var ownerExportBtn = document.getElementById("export-owner");
